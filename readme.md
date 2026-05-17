@@ -1,16 +1,40 @@
-# React + Vite
+# Protected Routes — React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Client-side React app with global auth state, role-based routing, and GitHub API integration.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Context-based auth** (`AuthContext`) — login, register, logout with localStorage persistence
+- **Role-based routing** — students and admins see different dashboards via hash routing (`#/student`, `#/admin`)
+- **Protected routes** — `ProtectedRoute` wrapper redirects unauthenticated users to login
+- **Access control** — students hitting `#/admin` get "Access Denied", admins hitting `#/student` get the same, invalid hashes show 404
+- **Issue tracker** — students submit issues, admins filter, update status, and respond
+- **TanStack Query + `useEffect`** — GitHub trending repos fetched with caching, search history persisted via `useEffect` → localStorage, scroll reset on new data
+- **Light/dark mode** — follows system preference
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Layer | Tool |
+|---|---|
+| Build | Vite |
+| UI | React 19 |
+| Data fetching | `@tanstack/react-query` |
+| Auth state | React Context + `useState` / `useEffect` |
+| Storage | `localStorage` (users, issues, search history) |
 
-## Expanding the ESLint configuration
+## Quick start
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Routes
+
+| Hash | Who | Page |
+|---|---|---|
+| `#/` | Unauthenticated | Login |
+| `#/register` | Unauthenticated | Register |
+| `#/student` | Student | Dashboard + issues + GitHub |
+| `#/admin` | Admin | All issues + respond |
+| Any other | Any | 404 Not Found |
